@@ -4,8 +4,10 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://povracajakcize.rs",
   phone: "+381 65 8 253 253",
   phoneHref: "tel:+381658253253",
-  email: "povracajakcize@gmail.com",
-  emailHref: "mailto:povracajakcize@gmail.com",
+  email: "agencijaasteri@gmail.com",
+  emailHref: "mailto:agencijaasteri@gmail.com",
+  // Adresa na koju kontakt forma šalje upite (ne prikazuje se na sajtu).
+  formRecipient: "agencijaasteri@gmail.com",
   viberHref: "viber://chat?number=%2B381658253253",
   location: "Beograd, Srbija",
   asteriUrl: "https://www.poresko-savetovanje-asteri.com/",

@@ -71,7 +71,7 @@ export async function submitContact(
     const resend = new Resend(apiKey);
     const { error } = await resend.emails.send({
       from: process.env.CONTACT_FROM_EMAIL ?? "Povraćaj Akcize <onboarding@resend.dev>",
-      to: SITE.email,
+      to: SITE.formRecipient,
       replyTo: email,
       subject: `Novi upit sa sajta — ${company}`,
       text: textBody,

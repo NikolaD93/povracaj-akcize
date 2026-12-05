@@ -59,8 +59,7 @@ export default function KontaktPage() {
                 {SITE.phone}
               </a>
               <br />
-              E-pošta: <a href={SITE.emailHref}>{SITE.email}</a> /{" "}
-              <a href="mailto:agencijaasteri@gmail.com">agencijaasteri@gmail.com</a>
+              E-pošta: <a href={SITE.emailHref}>{SITE.email}</a>
               <br />
               Nebojša Stojmenović PR Agencija za poresko savetovanje „Asteri consulting“, Niš, Cara
               Dušana 54, lokal 111.
