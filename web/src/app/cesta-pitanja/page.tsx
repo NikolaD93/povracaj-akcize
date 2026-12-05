@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import { PageHero, PhoneCta, JsonLd } from "@/components/content";
 
 export const metadata: Metadata = {
   title: { absolute: "Refakcija akcize: česta pitanja za prevoznike" },
   description: "Odgovori na pitanja o REF-T obrascu, kvartalnom roku, gorivu iz inostranstva, promeni stope i vozilima u zakupu.",
   alternates: { canonical: "/cesta-pitanja/" },
-  openGraph: { title: "Refakcija akcize: česta pitanja za prevoznike", description: "Odgovori na pitanja o REF-T obrascu, kvartalnom roku, gorivu iz inostranstva, promeni stope i vozilima u zakupu.", url: "/cesta-pitanja/" },
+  openGraph: { title: "Refakcija akcize: česta pitanja za prevoznike", description: "Odgovori na pitanja o REF-T obrascu, kvartalnom roku, gorivu iz inostranstva, promeni stope i vozilima u zakupu.", url: "/cesta-pitanja/", images: [OG_IMAGE] },
 };
 
 const jsonLd = {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://povracajakcize.rs/#org", "name": "Povraćaj Akcize", "url": "https://povracajakcize.rs/", "contactPoint": {"@type": "ContactPoint", "telephone": "+381658253253", "contactType": "customer support"}}, {"@type": "WebPage", "@id": "https://povracajakcize.rs/cesta-pitanja/#webpage", "url": "https://povracajakcize.rs/cesta-pitanja/", "name": "Refakcija akcize: česta pitanja za prevoznike", "description": "Odgovori na pitanja o REF-T obrascu, kvartalnom roku, gorivu iz inostranstva, promeni stope i vozilima u zakupu.", "inLanguage": "sr-RS", "isPartOf": {"@id": "https://povracajakcize.rs/#website"}}, {"@type": "WebSite", "@id": "https://povracajakcize.rs/#website", "url": "https://povracajakcize.rs/", "name": "Povraćaj Akcize", "publisher": {"@id": "https://povracajakcize.rs/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Početna", "item": "https://povracajakcize.rs/"}, {"@type": "ListItem", "position": 2, "name": "Česta pitanja o refakciji akcize", "item": "https://povracajakcize.rs/cesta-pitanja/"}]}]};

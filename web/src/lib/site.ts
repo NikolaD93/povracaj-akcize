@@ -20,3 +20,11 @@ export const NAV_LINKS = [
   { href: "/kalkulator/", label: "Kalkulator" },
   { href: "/kontakt/", label: "Kontakt" },
 ] as const;
+
+// Slika za deljenje linka (Viber, Facebook, LinkedIn). Kad se slika promeni, podići ?v=.
+export const OG_IMAGE = {
+  url: "/og-image.png?v=3",
+  width: 1200,
+  height: 630,
+  alt: "Povraćaj akcize na gorivo za prevoznike tereta",
+};

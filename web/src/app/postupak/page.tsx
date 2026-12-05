@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { PageHero, PhoneCta, JsonLd } from "@/components/content";
 
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   title: { absolute: "Postupak refakcije akcize: REF-T korak po korak" },
   description: "Kako pripremiti i podneti REF-T: provera prava, računa, evidencije utroška, kvartala i elektronsko podnošenje preko ePoreza.",
   alternates: { canonical: "/postupak/" },
-  openGraph: { title: "Postupak refakcije akcize: REF-T korak po korak", description: "Kako pripremiti i podneti REF-T: provera prava, računa, evidencije utroška, kvartala i elektronsko podnošenje preko ePoreza.", url: "/postupak/" },
+  openGraph: { title: "Postupak refakcije akcize: REF-T korak po korak", description: "Kako pripremiti i podneti REF-T: provera prava, računa, evidencije utroška, kvartala i elektronsko podnošenje preko ePoreza.", url: "/postupak/", images: [OG_IMAGE] },
 };
 
 const jsonLd = {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://povracajakcize.rs/#org", "name": "Povraćaj Akcize", "url": "https://povracajakcize.rs/", "contactPoint": {"@type": "ContactPoint", "telephone": "+381658253253", "contactType": "customer support"}}, {"@type": "WebPage", "@id": "https://povracajakcize.rs/postupak/#webpage", "url": "https://povracajakcize.rs/postupak/", "name": "Postupak refakcije akcize: REF-T korak po korak", "description": "Kako pripremiti i podneti REF-T: provera prava, računa, evidencije utroška, kvartala i elektronsko podnošenje preko ePoreza.", "inLanguage": "sr-RS", "isPartOf": {"@id": "https://povracajakcize.rs/#website"}}, {"@type": "WebSite", "@id": "https://povracajakcize.rs/#website", "url": "https://povracajakcize.rs/", "name": "Povraćaj Akcize", "publisher": {"@id": "https://povracajakcize.rs/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Početna", "item": "https://povracajakcize.rs/"}, {"@type": "ListItem", "position": 2, "name": "Postupak refakcije akcize korak po korak", "item": "https://povracajakcize.rs/postupak/"}]}]};

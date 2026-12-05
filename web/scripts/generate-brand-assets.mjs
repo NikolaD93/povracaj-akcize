@@ -63,12 +63,11 @@ const ogSvg = `
   <path d="M156 92a27 27 0 0 0-50-7" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
   <path d="m106 85-2-13m2 13 13 5" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="200" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="700" letter-spacing="1.5" fill="#4ade80">POVRACAJAKCIZE.RS</text>
-  <text x="72" y="272" font-family="Segoe UI, Arial, sans-serif" font-size="64" font-weight="800" fill="#fff">Vratite akcizu na dizel</text>
-  <text x="72" y="347" font-family="Segoe UI, Arial, sans-serif" font-size="64" font-weight="800" fill="#fff">koju ste već platili.</text>
-  <text x="72" y="423" font-family="Segoe UI, Arial, sans-serif" font-size="31" fill="#c9d6e4">Za prevoznike, autobuske i građevinske firme</text>
-  <rect x="72" y="484" width="506" height="80" rx="18" fill="#16a34a"/>
-  <text x="108" y="536" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#fff">Od 14 do 37 din po litru</text>
-  <text x="958" y="555" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="25" fill="#b8c7d6">Do 5 godina unazad</text>
+  <text x="72" y="272" font-family="Segoe UI, Arial, sans-serif" font-size="64" font-weight="800" fill="#fff">Povraćaj akcize na gorivo</text>
+  <text x="72" y="347" font-family="Segoe UI, Arial, sans-serif" font-size="64" font-weight="800" fill="#fff">za prevoznike tereta.</text>
+  <text x="72" y="423" font-family="Segoe UI, Arial, sans-serif" font-size="31" fill="#c9d6e4">Provera prava, obračun i REF-T zahtev</text>
+  <rect x="72" y="484" width="466" height="80" rx="18" fill="#16a34a"/>
+  <text x="108" y="536" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#fff">Pozovite: +381 65 8 253 253</text>
 </svg>`;
 
 await sharp(Buffer.from(ogSvg)).png({ compressionLevel: 9 }).toFile(path.join(publicDirectory, "og-image.png"));

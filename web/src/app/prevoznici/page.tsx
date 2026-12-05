@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import { PageHero, PhoneCta, JsonLd } from "@/components/content";
 
 export const metadata: Metadata = {
   title: { absolute: "Povraćaj akcize za prevoznike tereta | Uslovi i REF-T" },
   description: "Vodič za drumske prevoznike tereta: status vozila, računi za gorivo, evidencija kilometraže, transportna dokumentacija i REF-T.",
   alternates: { canonical: "/prevoznici/" },
-  openGraph: { title: "Povraćaj akcize za prevoznike tereta | Uslovi i REF-T", description: "Vodič za drumske prevoznike tereta: status vozila, računi za gorivo, evidencija kilometraže, transportna dokumentacija i REF-T.", url: "/prevoznici/" },
+  openGraph: { title: "Povraćaj akcize za prevoznike tereta | Uslovi i REF-T", description: "Vodič za drumske prevoznike tereta: status vozila, računi za gorivo, evidencija kilometraže, transportna dokumentacija i REF-T.", url: "/prevoznici/", images: [OG_IMAGE] },
 };
 
 const jsonLd = {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://povracajakcize.rs/#org", "name": "Povraćaj Akcize", "url": "https://povracajakcize.rs/", "contactPoint": {"@type": "ContactPoint", "telephone": "+381658253253", "contactType": "customer support"}}, {"@type": "WebPage", "@id": "https://povracajakcize.rs/prevoznici/#webpage", "url": "https://povracajakcize.rs/prevoznici/", "name": "Povraćaj akcize za prevoznike tereta | Uslovi i REF-T", "description": "Vodič za drumske prevoznike tereta: status vozila, računi za gorivo, evidencija kilometraže, transportna dokumentacija i REF-T.", "inLanguage": "sr-RS", "isPartOf": {"@id": "https://povracajakcize.rs/#website"}}, {"@type": "WebSite", "@id": "https://povracajakcize.rs/#website", "url": "https://povracajakcize.rs/", "name": "Povraćaj Akcize", "publisher": {"@id": "https://povracajakcize.rs/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Početna", "item": "https://povracajakcize.rs/"}, {"@type": "ListItem", "position": 2, "name": "Povraćaj akcize za prevoznike tereta", "item": "https://povracajakcize.rs/prevoznici/"}]}]};

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { PageHero, PhoneCta, JsonLd } from "@/components/content";
 
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   title: { absolute: "Povraćaj akcize na gorivo | Uslovi, iznos i REF-T za prevoznike" },
   description: "Proverite da li vaše preduzeće može da traži refakciju akcize za gorivo utrošeno u drumskom prevozu tereta ili prevozu za sopstvene potrebe.",
   alternates: { canonical: "/" },
-  openGraph: { title: "Povraćaj akcize na gorivo | Uslovi, iznos i REF-T za prevoznike", description: "Proverite da li vaše preduzeće može da traži refakciju akcize za gorivo utrošeno u drumskom prevozu tereta ili prevozu za sopstvene potrebe.", url: "/" },
+  openGraph: { title: "Povraćaj akcize na gorivo | Uslovi, iznos i REF-T za prevoznike", description: "Proverite da li vaše preduzeće može da traži refakciju akcize za gorivo utrošeno u drumskom prevozu tereta ili prevozu za sopstvene potrebe.", url: "/", images: [OG_IMAGE] },
 };
 
 const jsonLd = {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://povracajakcize.rs/#org", "name": "Povraćaj Akcize", "url": "https://povracajakcize.rs/", "contactPoint": {"@type": "ContactPoint", "telephone": "+381658253253", "contactType": "customer support"}}, {"@type": "WebPage", "@id": "https://povracajakcize.rs/#webpage", "url": "https://povracajakcize.rs/", "name": "Povraćaj akcize na gorivo | Uslovi, iznos i REF-T za prevoznike", "description": "Proverite da li vaše preduzeće može da traži refakciju akcize za gorivo utrošeno u drumskom prevozu tereta ili prevozu za sopstvene potrebe.", "inLanguage": "sr-RS", "isPartOf": {"@id": "https://povracajakcize.rs/#website"}}, {"@type": "WebSite", "@id": "https://povracajakcize.rs/#website", "url": "https://povracajakcize.rs/", "name": "Povraćaj Akcize", "publisher": {"@id": "https://povracajakcize.rs/#org"}}]};

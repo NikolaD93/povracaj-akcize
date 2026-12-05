@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import { PageHero, JsonLd } from "@/components/content";
 import { ConsentSettingsButton } from "@/components/Consent";
 
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   title: { absolute: "Politika privatnosti | Povraćaj Akcize" },
   description: "Kako se obrađuju podaci iz upita, poziva i Viber poruka, kako radi kalkulator i kako se podešavaju analitički kolačići.",
   alternates: { canonical: "/politika-privatnosti/" },
-  openGraph: { title: "Politika privatnosti | Povraćaj Akcize", description: "Kako se obrađuju podaci iz upita, poziva i Viber poruka, kako radi kalkulator i kako se podešavaju analitički kolačići.", url: "/politika-privatnosti/" },
+  openGraph: { title: "Politika privatnosti | Povraćaj Akcize", description: "Kako se obrađuju podaci iz upita, poziva i Viber poruka, kako radi kalkulator i kako se podešavaju analitički kolačići.", url: "/politika-privatnosti/", images: [OG_IMAGE] },
 };
 
 const jsonLd = {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://povracajakcize.rs/#org", "name": "Povraćaj Akcize", "url": "https://povracajakcize.rs/", "contactPoint": {"@type": "ContactPoint", "telephone": "+381658253253", "contactType": "customer support"}}, {"@type": "WebPage", "@id": "https://povracajakcize.rs/politika-privatnosti/#webpage", "url": "https://povracajakcize.rs/politika-privatnosti/", "name": "Politika privatnosti | Povraćaj Akcize", "description": "Kako se obrađuju podaci iz upita, poziva i Viber poruka, kako radi kalkulator i kako se podešavaju analitički kolačići.", "inLanguage": "sr-RS", "isPartOf": {"@id": "https://povracajakcize.rs/#website"}}, {"@type": "WebSite", "@id": "https://povracajakcize.rs/#website", "url": "https://povracajakcize.rs/", "name": "Povraćaj Akcize", "publisher": {"@id": "https://povracajakcize.rs/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Početna", "item": "https://povracajakcize.rs/"}, {"@type": "ListItem", "position": 2, "name": "Politika privatnosti", "item": "https://povracajakcize.rs/politika-privatnosti/"}]}]};

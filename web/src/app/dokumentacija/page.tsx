@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { PageHero, PhoneCta, JsonLd } from "@/components/content";
 
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   title: { absolute: "Dokumentacija za refakciju akcize | REF-T kontrolna lista" },
   description: "Dokumentacija za REF-T: računi za gorivo, potvrda plaćanja, licence, saobraćajne dozvole, evidencija kilometraže i dokazi o prevozu.",
   alternates: { canonical: "/dokumentacija/" },
-  openGraph: { title: "Dokumentacija za refakciju akcize | REF-T kontrolna lista", description: "Dokumentacija za REF-T: računi za gorivo, potvrda plaćanja, licence, saobraćajne dozvole, evidencija kilometraže i dokazi o prevozu.", url: "/dokumentacija/" },
+  openGraph: { title: "Dokumentacija za refakciju akcize | REF-T kontrolna lista", description: "Dokumentacija za REF-T: računi za gorivo, potvrda plaćanja, licence, saobraćajne dozvole, evidencija kilometraže i dokazi o prevozu.", url: "/dokumentacija/", images: [OG_IMAGE] },
 };
 
 const jsonLd = {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://povracajakcize.rs/#org", "name": "Povraćaj Akcize", "url": "https://povracajakcize.rs/", "contactPoint": {"@type": "ContactPoint", "telephone": "+381658253253", "contactType": "customer support"}}, {"@type": "WebPage", "@id": "https://povracajakcize.rs/dokumentacija/#webpage", "url": "https://povracajakcize.rs/dokumentacija/", "name": "Dokumentacija za refakciju akcize | REF-T kontrolna lista", "description": "Dokumentacija za REF-T: računi za gorivo, potvrda plaćanja, licence, saobraćajne dozvole, evidencija kilometraže i dokazi o prevozu.", "inLanguage": "sr-RS", "isPartOf": {"@id": "https://povracajakcize.rs/#website"}}, {"@type": "WebSite", "@id": "https://povracajakcize.rs/#website", "url": "https://povracajakcize.rs/", "name": "Povraćaj Akcize", "publisher": {"@id": "https://povracajakcize.rs/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Početna", "item": "https://povracajakcize.rs/"}, {"@type": "ListItem", "position": 2, "name": "Dokumentacija za refakciju akcize", "item": "https://povracajakcize.rs/dokumentacija/"}]}]};

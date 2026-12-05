@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { PageHero, PhoneCta, JsonLd } from "@/components/content";
 
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   title: { absolute: "Refakcija akcize za transport | REF-T obrazac i postupak" },
   description: "Refakcija akcize za prevoznike: uslovi, REF-T obrazac, dokazi o vozilu, gorivu i transportu i podnošenje preko ePoreza.",
   alternates: { canonical: "/refakcija-akcize/" },
-  openGraph: { title: "Refakcija akcize za transport | REF-T obrazac i postupak", description: "Refakcija akcize za prevoznike: uslovi, REF-T obrazac, dokazi o vozilu, gorivu i transportu i podnošenje preko ePoreza.", url: "/refakcija-akcize/" },
+  openGraph: { title: "Refakcija akcize za transport | REF-T obrazac i postupak", description: "Refakcija akcize za prevoznike: uslovi, REF-T obrazac, dokazi o vozilu, gorivu i transportu i podnošenje preko ePoreza.", url: "/refakcija-akcize/", images: [OG_IMAGE] },
 };
 
 const jsonLd = {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://povracajakcize.rs/#org", "name": "Povraćaj Akcize", "url": "https://povracajakcize.rs/", "contactPoint": {"@type": "ContactPoint", "telephone": "+381658253253", "contactType": "customer support"}}, {"@type": "WebPage", "@id": "https://povracajakcize.rs/refakcija-akcize/#webpage", "url": "https://povracajakcize.rs/refakcija-akcize/", "name": "Refakcija akcize za transport | REF-T obrazac i postupak", "description": "Refakcija akcize za prevoznike: uslovi, REF-T obrazac, dokazi o vozilu, gorivu i transportu i podnošenje preko ePoreza.", "inLanguage": "sr-RS", "isPartOf": {"@id": "https://povracajakcize.rs/#website"}}, {"@type": "WebSite", "@id": "https://povracajakcize.rs/#website", "url": "https://povracajakcize.rs/", "name": "Povraćaj Akcize", "publisher": {"@id": "https://povracajakcize.rs/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Početna", "item": "https://povracajakcize.rs/"}, {"@type": "ListItem", "position": 2, "name": "Refakcija akcize: REF-T zahtev za prevoznike", "item": "https://povracajakcize.rs/refakcija-akcize/"}]}]};

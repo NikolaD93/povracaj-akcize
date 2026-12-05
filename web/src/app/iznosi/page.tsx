@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { PageHero, PhoneCta, JsonLd } from "@/components/content";
 
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   title: { absolute: "Iznos povraćaja akcize po litru: kako se računa" },
   description: "Kako izračunati refakciju akcize za dizel: datum kupovine, važeća akciza, iznos umanjenja, litri i promena stope usred kvartala.",
   alternates: { canonical: "/iznosi/" },
-  openGraph: { title: "Iznos povraćaja akcize po litru: kako se računa", description: "Kako izračunati refakciju akcize za dizel: datum kupovine, važeća akciza, iznos umanjenja, litri i promena stope usred kvartala.", url: "/iznosi/" },
+  openGraph: { title: "Iznos povraćaja akcize po litru: kako se računa", description: "Kako izračunati refakciju akcize za dizel: datum kupovine, važeća akciza, iznos umanjenja, litri i promena stope usred kvartala.", url: "/iznosi/", images: [OG_IMAGE] },
 };
 
 const jsonLd = {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://povracajakcize.rs/#org", "name": "Povraćaj Akcize", "url": "https://povracajakcize.rs/", "contactPoint": {"@type": "ContactPoint", "telephone": "+381658253253", "contactType": "customer support"}}, {"@type": "WebPage", "@id": "https://povracajakcize.rs/iznosi/#webpage", "url": "https://povracajakcize.rs/iznosi/", "name": "Iznos povraćaja akcize po litru: kako se računa", "description": "Kako izračunati refakciju akcize za dizel: datum kupovine, važeća akciza, iznos umanjenja, litri i promena stope usred kvartala.", "inLanguage": "sr-RS", "isPartOf": {"@id": "https://povracajakcize.rs/#website"}}, {"@type": "WebSite", "@id": "https://povracajakcize.rs/#website", "url": "https://povracajakcize.rs/", "name": "Povraćaj Akcize", "publisher": {"@id": "https://povracajakcize.rs/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Početna", "item": "https://povracajakcize.rs/"}, {"@type": "ListItem", "position": 2, "name": "Koliki je povraćaj akcize po litru?", "item": "https://povracajakcize.rs/iznosi/"}]}]};

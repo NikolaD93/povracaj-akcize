@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import { PageHero, PhoneCta, JsonLd } from "@/components/content";
 
 export const metadata: Metadata = {
   title: { absolute: "O usluzi | Povraćaj Akcize" },
   description: "Saznajte šta obuhvata provera prava i priprema zahteva za refakciju akcize i kako izgleda saradnja sa prevoznikom.",
   alternates: { canonical: "/o-nama/" },
-  openGraph: { title: "O usluzi | Povraćaj Akcize", description: "Saznajte šta obuhvata provera prava i priprema zahteva za refakciju akcize i kako izgleda saradnja sa prevoznikom.", url: "/o-nama/" },
+  openGraph: { title: "O usluzi | Povraćaj Akcize", description: "Saznajte šta obuhvata provera prava i priprema zahteva za refakciju akcize i kako izgleda saradnja sa prevoznikom.", url: "/o-nama/", images: [OG_IMAGE] },
 };
 
 const jsonLd = {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://povracajakcize.rs/#org", "name": "Povraćaj Akcize", "url": "https://povracajakcize.rs/", "contactPoint": {"@type": "ContactPoint", "telephone": "+381658253253", "contactType": "customer support"}}, {"@type": "WebPage", "@id": "https://povracajakcize.rs/o-nama/#webpage", "url": "https://povracajakcize.rs/o-nama/", "name": "O usluzi | Povraćaj Akcize", "description": "Saznajte šta obuhvata provera prava i priprema zahteva za refakciju akcize i kako izgleda saradnja sa prevoznikom.", "inLanguage": "sr-RS", "isPartOf": {"@id": "https://povracajakcize.rs/#website"}}, {"@type": "WebSite", "@id": "https://povracajakcize.rs/#website", "url": "https://povracajakcize.rs/", "name": "Povraćaj Akcize", "publisher": {"@id": "https://povracajakcize.rs/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Početna", "item": "https://povracajakcize.rs/"}, {"@type": "ListItem", "position": 2, "name": "Kako pomažemo pri refakciji akcize", "item": "https://povracajakcize.rs/o-nama/"}]}]};

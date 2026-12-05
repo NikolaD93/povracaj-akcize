@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHero, JsonLd } from "@/components/content";
-import { SITE } from "@/lib/site";
+import { SITE, OG_IMAGE } from "@/lib/site";
 
 const TITLE = "Kontakt | Provera prava na povraćaj akcize";
 const DESCRIPTION =
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: "/kontakt/" },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: "/kontakt/" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "/kontakt/", images: [OG_IMAGE] },
 };
 
 const jsonLd = {

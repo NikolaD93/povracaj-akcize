@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import { PageHero, PhoneCta, JsonLd } from "@/components/content";
 
 export const metadata: Metadata = {
   title: { absolute: "Ko ima pravo na refakciju akcize za gorivo? | Prevoznici" },
   description: "Provera prava na refakciju akcize za prevoz tereta: licenca, vozila, nabavka goriva, plaćanje i dokaz o potrošnji.",
   alternates: { canonical: "/ko-ima-pravo/" },
-  openGraph: { title: "Ko ima pravo na refakciju akcize za gorivo? | Prevoznici", description: "Provera prava na refakciju akcize za prevoz tereta: licenca, vozila, nabavka goriva, plaćanje i dokaz o potrošnji.", url: "/ko-ima-pravo/" },
+  openGraph: { title: "Ko ima pravo na refakciju akcize za gorivo? | Prevoznici", description: "Provera prava na refakciju akcize za prevoz tereta: licenca, vozila, nabavka goriva, plaćanje i dokaz o potrošnji.", url: "/ko-ima-pravo/", images: [OG_IMAGE] },
 };
 
 const jsonLd = {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://povracajakcize.rs/#org", "name": "Povraćaj Akcize", "url": "https://povracajakcize.rs/", "contactPoint": {"@type": "ContactPoint", "telephone": "+381658253253", "contactType": "customer support"}}, {"@type": "WebPage", "@id": "https://povracajakcize.rs/ko-ima-pravo/#webpage", "url": "https://povracajakcize.rs/ko-ima-pravo/", "name": "Ko ima pravo na refakciju akcize za gorivo? | Prevoznici", "description": "Provera prava na refakciju akcize za prevoz tereta: licenca, vozila, nabavka goriva, plaćanje i dokaz o potrošnji.", "inLanguage": "sr-RS", "isPartOf": {"@id": "https://povracajakcize.rs/#website"}}, {"@type": "WebSite", "@id": "https://povracajakcize.rs/#website", "url": "https://povracajakcize.rs/", "name": "Povraćaj Akcize", "publisher": {"@id": "https://povracajakcize.rs/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Početna", "item": "https://povracajakcize.rs/"}, {"@type": "ListItem", "position": 2, "name": "Ko ima pravo na povraćaj akcize?", "item": "https://povracajakcize.rs/ko-ima-pravo/"}]}]};

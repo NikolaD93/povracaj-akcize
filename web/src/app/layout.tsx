@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { SITE } from "@/lib/site";
+import { SITE, OG_IMAGE } from "@/lib/site";
 import { Consent } from "@/components/Consent";
 import { ContactDock } from "@/components/content";
 
@@ -31,18 +31,11 @@ export const metadata: Metadata = {
     title: "Povraćaj akcize na gorivo | Uslovi, iznos i REF-T za prevoznike",
     description:
       "Proverite da li vaše preduzeće može da traži refakciju akcize za gorivo utrošeno u drumskom prevozu tereta ili prevozu za sopstvene potrebe.",
-    images: [
-      {
-        url: "/og-image.png?v=2",
-        width: 1200,
-        height: 630,
-        alt: "Povraćaj akcize na dizel za prevoznike u Srbiji",
-      },
-    ],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/og-image.png?v=2"],
+    images: [OG_IMAGE.url],
   },
 };
 

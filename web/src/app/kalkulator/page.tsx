@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { Calculator } from "@/components/Calculator";
 import { PageHero, PhoneCta, JsonLd } from "@/components/content";
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   title: { absolute: "Kalkulator refakcije akcize | Ručni obračun po periodu" },
   description: "Informativni kalkulator povraćaja akcize: unesite broj kvalifikovanih litara i proverenu stopu refakcije za konkretan period kupovine.",
   alternates: { canonical: "/kalkulator/" },
-  openGraph: { title: "Kalkulator refakcije akcize | Ručni obračun po periodu", description: "Informativni kalkulator povraćaja akcize: unesite broj kvalifikovanih litara i proverenu stopu refakcije za konkretan period kupovine.", url: "/kalkulator/" },
+  openGraph: { title: "Kalkulator refakcije akcize | Ručni obračun po periodu", description: "Informativni kalkulator povraćaja akcize: unesite broj kvalifikovanih litara i proverenu stopu refakcije za konkretan period kupovine.", url: "/kalkulator/", images: [OG_IMAGE] },
 };
 
 const jsonLd = {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://povracajakcize.rs/#org", "name": "Povraćaj Akcize", "url": "https://povracajakcize.rs/", "contactPoint": {"@type": "ContactPoint", "telephone": "+381658253253", "contactType": "customer support"}}, {"@type": "WebPage", "@id": "https://povracajakcize.rs/kalkulator/#webpage", "url": "https://povracajakcize.rs/kalkulator/", "name": "Kalkulator refakcije akcize | Ručni obračun po periodu", "description": "Informativni kalkulator povraćaja akcize: unesite broj kvalifikovanih litara i proverenu stopu refakcije za konkretan period kupovine.", "inLanguage": "sr-RS", "isPartOf": {"@id": "https://povracajakcize.rs/#website"}}, {"@type": "WebSite", "@id": "https://povracajakcize.rs/#website", "url": "https://povracajakcize.rs/", "name": "Povraćaj Akcize", "publisher": {"@id": "https://povracajakcize.rs/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Početna", "item": "https://povracajakcize.rs/"}, {"@type": "ListItem", "position": 2, "name": "Kalkulator povraćaja akcize", "item": "https://povracajakcize.rs/kalkulator/"}]}]};
