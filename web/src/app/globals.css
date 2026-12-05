@@ -69,3 +69,313 @@
 .faq-details[open] .faq-icon::before {
   content: "\2013";
 }
+
+/* ===== Sadržajne stranice (preneto iz statičke verzije sajta, dec 2026) ===== */
+.c-skip {
+  position: absolute;
+  left: -9999px;
+}
+.c-skip:focus {
+  left: 10px;
+  top: 10px;
+  z-index: 70;
+  background: #fff;
+  padding: 10px;
+}
+.c-hero-lead a {
+  color: #fff;
+  text-decoration: underline;
+}
+.c-main {
+  padding-top: 38px;
+  padding-bottom: 70px;
+}
+.c-main a {
+  color: var(--color-accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.c-main a.c-btn {
+  text-decoration: none;
+}
+.c-section {
+  padding: 40px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+.c-section h2,
+.c-cta h2 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  margin-bottom: 1rem;
+}
+.c-section > p,
+.c-section > ul,
+.c-section > ol {
+  max-width: 820px;
+  margin: 0.5rem 0 1.2rem;
+}
+.c-section ul {
+  list-style: disc;
+  padding-left: 25px;
+  line-height: 1.9;
+}
+.c-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  margin: 24px 0;
+}
+@media (min-width: 640px) {
+  .c-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 900px) {
+  .c-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.c-card {
+  background: #fff;
+  padding: 26px;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease;
+}
+.c-card:hover {
+  transform: translateY(-2px);
+}
+.c-card h3 {
+  font-size: 1.12rem;
+  margin-bottom: 0.6rem;
+}
+.c-card p {
+  color: var(--color-muted);
+}
+.c-steps {
+  list-style: decimal;
+  padding-left: 25px;
+  line-height: 1.9;
+}
+.c-formula {
+  border-left: 5px solid var(--color-accent);
+  background: #fff;
+  padding: 20px;
+  font-weight: 750;
+  font-size: 1.12rem;
+  color: var(--color-navy);
+  border-radius: 6px;
+  margin: 1rem 0;
+}
+.c-table {
+  overflow: auto;
+  margin: 1rem 0;
+}
+.c-table table {
+  border-collapse: collapse;
+  width: 100%;
+  background: #fff;
+}
+.c-table td,
+.c-table th {
+  padding: 12px;
+  text-align: left;
+  border: 1px solid var(--color-line);
+  vertical-align: top;
+}
+.c-table th {
+  background: #eaf6ee;
+  color: var(--color-navy);
+}
+.c-main details {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  margin: 10px 0;
+  padding: 15px 20px;
+  max-width: 820px;
+}
+.c-main summary {
+  font-weight: 750;
+  cursor: pointer;
+  color: var(--color-navy);
+}
+.c-main details p {
+  padding-top: 12px;
+  color: var(--color-muted);
+}
+.c-source {
+  background: #eaf6ee;
+  border-left: 4px solid var(--color-accent);
+  padding: 17px 20px;
+  margin: 32px 0;
+  border-radius: 6px;
+  font-size: 0.94rem;
+}
+.c-result {
+  font-size: 1.35rem;
+  background: #e8f6ec;
+  border-radius: 10px;
+  padding: 18px;
+  margin-top: 22px;
+  max-width: 580px;
+}
+.c-btn {
+  display: inline-block;
+  border: 0;
+  cursor: pointer;
+  background: var(--color-accent);
+  color: #fff;
+  border-radius: 10px;
+  padding: 14px 24px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(22, 163, 74, 0.3);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.c-btn:hover {
+  background: var(--color-accent-dark);
+  transform: translateY(-2px);
+}
+.c-btn.c-btn-ghost {
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  box-shadow: none;
+  color: #fff;
+}
+.c-btn.c-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.c-btn.c-btn-light {
+  background: #fff;
+  color: var(--color-accent-dark);
+}
+.c-cta {
+  background: linear-gradient(120deg, #16a34a, #0d8f45);
+  color: #fff;
+  padding: 44px;
+  border-radius: 20px;
+  margin: 36px 0 10px;
+}
+.c-cta h2 {
+  color: #fff;
+}
+.c-cta p {
+  max-width: 740px;
+  color: #e7fff0;
+  margin: 0.5rem 0 1.4rem;
+}
+@media (max-width: 640px) {
+  .c-cta {
+    padding: 27px;
+  }
+}
+.c-dock {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  height: calc(76px + env(safe-area-inset-bottom, 0px));
+  background: #fff;
+  box-shadow: 0 -8px 28px rgba(13, 39, 48, 0.24);
+}
+.c-dock a {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px));
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+.c-dock a span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.88;
+}
+.c-dock-phone {
+  background: var(--color-accent);
+  animation: c-dock-glow 3s ease-in-out infinite;
+}
+.c-dock-phone:hover {
+  background: var(--color-accent-dark);
+}
+.c-dock-viber {
+  background: #6750a4;
+}
+.c-dock-viber:hover {
+  background: #513a90;
+}
+@keyframes c-dock-glow {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 0 rgba(181, 255, 183, 0);
+  }
+  50% {
+    box-shadow: inset 0 0 0 3px rgba(181, 255, 183, 0.5), 0 0 20px rgba(20, 184, 100, 0.44);
+  }
+}
+@media (max-width: 640px) {
+  .c-dock a {
+    flex-direction: column;
+    gap: 0;
+    line-height: 1.2;
+    font-size: 0.94rem;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  .c-dock a span {
+    font-size: 0.66rem;
+  }
+}
+.c-consent {
+  position: fixed;
+  z-index: 60;
+  bottom: calc(87px + env(safe-area-inset-bottom, 0px));
+  left: 16px;
+  right: 16px;
+  max-width: 660px;
+  margin: auto;
+  padding: 20px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  box-shadow: 0 14px 38px rgba(16, 44, 61, 0.25);
+}
+.c-consent p {
+  font-size: 0.9rem;
+  margin: 6px 0 14px;
+}
+.c-consent a {
+  color: var(--color-accent-dark);
+  text-decoration: underline;
+}
+.c-consent button {
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 9px 14px;
+  border: 1px solid var(--color-line);
+  background: #fff;
+  color: var(--color-navy);
+  font-weight: 700;
+}
+.c-consent button.c-consent-accept {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-dock-phone {
+    animation: none;
+  }
+  .c-btn,
+  .c-card {
+    transition: none;
+  }
+}

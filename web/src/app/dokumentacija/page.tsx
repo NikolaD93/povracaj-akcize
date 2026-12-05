@@ -1,68 +1,26 @@
 import type { Metadata } from "next";
-import { Container, Card, Grid, SectionHead, Pill, Button } from "@/components/ui";
+import Link from "next/link";
+import { PageHero, PhoneCta, JsonLd } from "@/components/content";
 
 export const metadata: Metadata = {
-  title: "Dokumentacija za povraćaj akcize (REF-T)",
-  description:
-    "Koja dokumentacija je potrebna za podnošenje REF-T zahteva za povraćaj akcize: licence, saobraćajne dozvole, računi za gorivo, CMR i evidencija utroška.",
+  title: { absolute: "Dokumentacija za refakciju akcize | REF-T kontrolna lista" },
+  description: "Dokumentacija za REF-T: računi za gorivo, potvrda plaćanja, licence, saobraćajne dozvole, evidencija kilometraže i dokazi o prevozu.",
   alternates: { canonical: "/dokumentacija/" },
+  openGraph: { title: "Dokumentacija za refakciju akcize | REF-T kontrolna lista", description: "Dokumentacija za REF-T: računi za gorivo, potvrda plaćanja, licence, saobraćajne dozvole, evidencija kilometraže i dokazi o prevozu.", url: "/dokumentacija/" },
 };
+
+const jsonLd = {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://povracajakcize.rs/#org", "name": "Povraćaj Akcize", "url": "https://povracajakcize.rs/", "contactPoint": {"@type": "ContactPoint", "telephone": "+381658253253", "contactType": "customer support"}}, {"@type": "WebPage", "@id": "https://povracajakcize.rs/dokumentacija/#webpage", "url": "https://povracajakcize.rs/dokumentacija/", "name": "Dokumentacija za refakciju akcize | REF-T kontrolna lista", "description": "Dokumentacija za REF-T: računi za gorivo, potvrda plaćanja, licence, saobraćajne dozvole, evidencija kilometraže i dokazi o prevozu.", "inLanguage": "sr-RS", "isPartOf": {"@id": "https://povracajakcize.rs/#website"}}, {"@type": "WebSite", "@id": "https://povracajakcize.rs/#website", "url": "https://povracajakcize.rs/", "name": "Povraćaj Akcize", "publisher": {"@id": "https://povracajakcize.rs/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Početna", "item": "https://povracajakcize.rs/"}, {"@type": "ListItem", "position": 2, "name": "Dokumentacija za refakciju akcize", "item": "https://povracajakcize.rs/dokumentacija/"}]}]};
 
 export default function DokumentacijaPage() {
   return (
-    <Container className="py-14">
-      <SectionHead
-        eyebrow="Dokumentacija"
-        as="h1"
-        title="Šta je potrebno za zahtev"
-        lead="Uz zahtev se prilažu dokazi koji zavise od delatnosti. Ne brinite ako nešto nemate složeno, naš deo posla je upravo sređivanje ove dokumentacije."
-      />
-
-      <Grid cols={2}>
-        <Card>
-          <h3>📋 Osnovna dokumentacija</h3>
-          <ul className="mt-3 ml-[18px] list-disc text-muted">
-            <li>Licence ministarstva za saobraćaj</li>
-            <li>Izvod iz evidencije osnovnih sredstava</li>
-            <li>Saobraćajne dozvole vozila</li>
-            <li>Ugovor o zakupu ili lizingu</li>
-            <li>Depo karton banke</li>
-          </ul>
-        </Card>
-        <Card>
-          <h3>⛽ Dokazi o nabavci i utrošku</h3>
-          <ul className="mt-3 ml-[18px] list-disc text-muted">
-            <li>Računi / fiskalni računi za nabavljeno gorivo</li>
-            <li>Kopije korporativnih kartica za gorivo</li>
-            <li>Otpremnice, CMR ili izlazni računi kao dokaz utroška</li>
-            <li>Izvod iz banke</li>
-            <li>Izveštaj o utrošku goriva i pređenoj kilometraži</li>
-          </ul>
-        </Card>
-      </Grid>
-
-      <Card className="mt-6">
-        <h3>Obrazac REF-T sadrži:</h3>
-        <div className="mt-3.5">
-          <Pill>Podaci o podnosiocu (naziv, adresa, PIB, račun)</Pill>
-          <Pill>Vrsta prevoza (javni / sopstvene potrebe)</Pill>
-          <Pill>Potrošnja i kilometraža (prethodna godina + kvartal)</Pill>
-          <Pill>Vrsta, količina i način nabavke goriva</Pill>
-          <Pill>Brojevi računa za gorivo</Pill>
-        </div>
-      </Card>
-
-      <div className="mt-6 rounded-xl border border-accent/30 bg-accent/8 p-[22px]">
-        <b className="text-accent-dark">Naš zadatak:</b>{" "}
-        <span className="text-ink">
-          Od vaše „razbacane&rdquo; papirologije pravimo uredan, prihvatljiv zahtev. Vi ne morate da
-          znate koja stavka ide gde — to je posao koji radimo mi.
-        </span>
+    <>
+      <JsonLd data={jsonLd} />
+      <PageHero eyebrow="Vodič za Srbiju · Transport i akcize" title="Dokumentacija za refakciju akcize" crumb="Dokumentacija za refakciju akcize">
+        Spisak je radna kontrolna lista za transportni REF-T. Konačan obim priloga zavisi od vrste prevoza, pravnog osnova korišćenja vozila i načina kupovine goriva.
+      </PageHero>
+      <div className="c-main mx-auto w-full max-w-[1150px] px-[22px]">
+        <section className="c-section"><h2>Dokumenti o firmi i vozilima</h2><ul><li>Podaci o podnosiocu i bankovnom računu.</li><li>Licenca ili odobrenje kada je za taj vid prevoza propisano.</li><li>Saobraćajne dozvole i dokaz o vlasništvu, finansijskom lizingu ili zakupu, prema okolnostima.</li><li>Punomoćje ako zahtev podnosi ovlašćeno lice.</li></ul></section><section className="c-section"><h2>Dokumenti o kupovini goriva</h2><ul><li>Računi i fiskalni računi sa datumom, količinom i identifikacijom kupca.</li><li>Dokaz o plaćanju i relevantni podaci o dobavljaču.</li><li>Dokazi o načinu nabavke, uključujući korporativne kartice ako su korišćene.</li><li>Razdvojena evidencija računa ako se stopa menjala tokom kvartala.</li></ul></section><section className="c-section"><h2>Dokaz o transportnoj nameni</h2><ul><li>Evidencija kilometraže i potrošnje po vozilu.</li><li>Prevoznice, tovarni listovi, putni nalozi ili drugi dokazi u zavisnosti od konkretne delatnosti.</li><li>Dosledna veza između količine goriva, datuma, vozila i obavljenog prevoza.</li></ul></section><section className="c-section"><h2>Kako pripremiti fasciklu za kvartal?</h2><p>Napravite tabelu sa kolonama: datum računa, dobavljač, broj računa, vozilo, litri, plaćeno, dokaz transporta i pripadajuća stopa. Obeležite nedostajuće dokaze pre izrade REF-T. <Link href="/postupak/">Pogledajte postupak</Link>.</p></section><section className="c-section"><h2>Kako povezati dokumente u jednu proverljivu celinu?</h2><p>Račun treba da vodi do dobavljača, datuma i količine; dokaz o plaćanju do iste nabavke; saobraćajna dozvola do konkretnog vozila; evidencija kilometraže i prevozni dokument do transportne namene. Kada su ove veze jasne, proveru može obaviti i druga osoba bez usmenih objašnjenja. Nepodudarnosti, kao što su različite registracione oznake ili računi na drugo pravno lice, izdvojte u posebnu listu pre podnošenja.</p></section><section className="c-section"><h2>Šta ako je dokumentacija nepotpuna?</h2><p>Ne dodajte sporne litre samo zato što su evidentirane u knjigovodstvu. Razdvojite račune sa potpunim dokazima, račune za koje je moguć dopunski dokaz i račune koji ne zadovoljavaju uslove. Dokumentacija potrebna za konkretan vid prevoza može se razlikovati, pa zvanični pravilnik i uputstvo imaju prednost nad univerzalnom kontrolnom listom. Sačuvajte trag o tome ko je proverio svaku stavku i kada.</p></section><aside className="c-source"><strong>Provereni izvori:</strong> <a href="https://www.purs.gov.rs/lat/katalog-usluga.html?position=2">Katalog Poreske uprave — REF-T</a> · <a href="https://www.purs.gov.rs/odnosi-s-javnoscu/novosti/4608366/obavestenje-o-zameni-obrazaca-ref-g-i-ref-t.html">Novi obrasci REF-T i REF-G</a>. Datum provere: 2. decembar 2026. Pre predaje proverite važeći obrazac i iznos za datum nabavke.</aside><PhoneCta title={"Proverite da li ispunjavate uslove"} text={"Za početak su dovoljni vrsta prevoza, broj vozila i period za koji imate račune. Razgovor služi da utvrdimo koje dokaze treba proveriti."} />
       </div>
-
-      <p className="mt-6 text-center">
-        <Button href="/kalkulator/">Izračunaj koliko možeš da vratiš →</Button>
-      </p>
-    </Container>
+    </>
   );
 }

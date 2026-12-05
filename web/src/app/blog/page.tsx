@@ -3,9 +3,9 @@ import { Container, Grid, SectionHead, PostCard, Faq, CtaBand } from "@/componen
 import { getAllPosts } from "@/lib/blog/posts";
 
 export const metadata: Metadata = {
-  title: "Blog – vodič kroz povraćaj akcize",
+  title: { absolute: "Vodiči o povraćaju akcize | Transport i REF-T" },
   description:
-    "Konkretni primeri, promene zakona i odgovori na pitanja o povraćaju akcize na gorivo — pisano za prevoznike, špeditere i građevinske firme.",
+    "Praktični vodiči za prevoznike o obračunu refakcije akcize, pripremi REF-T i evidenciji računa za gorivo.",
   alternates: { canonical: "/blog/" },
 };
 
@@ -15,24 +15,16 @@ export const dynamic = "force-dynamic";
 
 const FAQ_ITEMS = [
   {
-    q: "Koliko iznosi povraćaj po litru?",
-    a: "Aktuelni povraćaj je 37,02 din po litru. Iznos akcize se usklađuje početkom godine ili prilikom poremećaja na tržištu nafte, pa se stopa povraćaja može menjati.",
+    q: "Da li je račun za gorivo dovoljan?",
+    a: "Nije. Treba proveriti pravni osnov prevoza, vozilo, plaćanje i dokaz da je gorivo upotrebljeno u kvalifikovanoj transportnoj nameni.",
   },
   {
-    q: "Mogu li da tražim povraćaj za ranije godine?",
-    a: "Da. Zahtev se može podneti za nabavke goriva u poslednjih 5 godina, pod uslovom da su računi plaćeni i da postoji potrebna dokumentacija.",
+    q: "Da li je 37,02 dinara iznos povraćaja za svaki litar?",
+    a: "Ne. U propisu taj broj može označavati iznos do kojeg se akciza umanjuje; refakcija je razlika koja zavisi od tadašnje akcize i datuma kupovine.",
   },
   {
-    q: "Kada podnosim zahtev?",
-    a: "Elektronski, najranije 20 dana po isteku kvartala u kojem je gorivo kupljeno i utrošeno u transportne svrhe.",
-  },
-  {
-    q: "Kada dobijam novac?",
-    a: "Poreska uprava treba da donese rešenje u roku od 30 dana, a isplata se vrši u roku od 2 radna dana od dostavljanja rešenja.",
-  },
-  {
-    q: "Da li posedovanje kamiona automatski znači da imam pravo?",
-    a: "Ne. Pravo zavisi od registrovane delatnosti, namene goriva, vrste vozila i dokumentacije. Zato svaki slučaj proveravamo pojedinačno.",
+    q: "Kada je najranije moguće podneti zahtev?",
+    a: "REF-T se za transportnu namenu podnosi elektronski najranije 20 dana po isteku kvartala u kojem je gorivo nabavljeno.",
   },
 ];
 
@@ -44,8 +36,8 @@ export default async function BlogPage() {
       <SectionHead
         eyebrow="Blog"
         as="h1"
-        title="Vodič kroz povraćaj akcize"
-        lead="Konkretni primeri, promene zakona i odgovori na pitanja — pisano za prevoznike, špeditere i građevinske firme."
+        title="Vodiči o povraćaju akcize"
+        lead="Tematski članci dopunjuju glavne stranice o pravu, dokumentaciji i obračunu. Za konkretnu firmu uvek proverite važeći propis."
       />
 
       <Grid cols={3}>
@@ -68,9 +60,9 @@ export default async function BlogPage() {
       <Faq items={FAQ_ITEMS} />
 
       <CtaBand
-        title="Želite proveru za svoju firmu?"
-        text="Pošaljite podatke o firmi i proverićemo pravo i pokrenuti povraćaj."
-        buttonLabel="Proveri moje pravo"
+        title="Proverite da li ispunjavate uslove"
+        text="Za početak su dovoljni vrsta prevoza, broj vozila i period za koji imate račune."
+        buttonLabel="Pošaljite upit"
         buttonHref="/kontakt/"
         className="mb-2 mt-10"
       />

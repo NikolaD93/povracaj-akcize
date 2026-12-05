@@ -1,197 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Container, Card, IconBadge, Grid, SectionHead, CtaBand } from "@/components/ui";
+import { PageHero, PhoneCta, JsonLd } from "@/components/content";
 
 export const metadata: Metadata = {
-  title: "Povraćaj akcize na gorivo | Vratite novac koji ste platili državi",
-  description:
-    "Prevoznici, autobuske i građevinske firme sa sopstvenim voznim parkom mogu da povrate 37,02 din/l dizela — do 5 godina unazad. Proverite pravo za 2 minuta.",
+  title: { absolute: "Povraćaj akcize na gorivo | Uslovi, iznos i REF-T za prevoznike" },
+  description: "Povraćaj akcize na gorivo za prevoznike u Srbiji: proverite pravo, obračun po datumu kupovine, dokumentaciju i podnošenje REF-T zahteva.",
   alternates: { canonical: "/" },
+  openGraph: { title: "Povraćaj akcize na gorivo | Uslovi, iznos i REF-T za prevoznike", description: "Povraćaj akcize na gorivo za prevoznike u Srbiji: proverite pravo, obračun po datumu kupovine, dokumentaciju i podnošenje REF-T zahteva.", url: "/" },
 };
+
+const jsonLd = {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://povracajakcize.rs/#org", "name": "Povraćaj Akcize", "url": "https://povracajakcize.rs/", "contactPoint": {"@type": "ContactPoint", "telephone": "+381658253253", "contactType": "customer support"}}, {"@type": "WebPage", "@id": "https://povracajakcize.rs/#webpage", "url": "https://povracajakcize.rs/", "name": "Povraćaj akcize na gorivo | Uslovi, iznos i REF-T za prevoznike", "description": "Povraćaj akcize na gorivo za prevoznike u Srbiji: proverite pravo, obračun po datumu kupovine, dokumentaciju i podnošenje REF-T zahteva.", "inLanguage": "sr-RS", "isPartOf": {"@id": "https://povracajakcize.rs/#website"}}, {"@type": "WebSite", "@id": "https://povracajakcize.rs/#website", "url": "https://povracajakcize.rs/", "name": "Povraćaj Akcize", "publisher": {"@id": "https://povracajakcize.rs/#org"}}]};
 
 export default function HomePage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-[linear-gradient(160deg,#0e2a47_0%,#143a5f_60%,#0b2138_100%)] py-[70px] pb-20 text-white">
-        <div className="pointer-events-none absolute -right-[120px] -top-[120px] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(22,163,74,0.35),transparent_65%)]" />
-        <Container className="relative">
-          <div className="mb-6 flex max-w-max flex-col items-start gap-1 rounded-xl border border-white/16 bg-white/8 px-[18px] py-3.5 md:flex-row md:items-center md:gap-2.5">
-            <span className="whitespace-nowrap text-[clamp(1.35rem,6vw,1.8rem)] font-extrabold text-accent-light">
-              Od 14 do 37 din
-            </span>
-            <span>povraćaja po svakom litru dizela — do 5 godina unazad</span>
-          </div>
-          <h1 className="max-w-[820px] text-[clamp(2rem,4.5vw,3.3rem)] font-extrabold text-white">
-            Vaši kamioni troše gorivo. Deo tog novca država vam duguje nazad.
-          </h1>
-          <p className="my-5 max-w-[720px] text-[1.15rem] text-[#c9d6e4]">
-            Prevoznici, autobuske kompanije i firme sa sopstvenim voznim parkom mogu da povrate
-            značajan deo plaćene akcize na dizel. Većina firmi to nikada ne iskoristi, jer nema ko
-            da završi postupak. Mi to radimo umesto vas.
-          </p>
-          <div className="flex flex-wrap items-center gap-3.5">
-            <Link
-              href="/kalkulator/"
-              className="inline-block rounded-[10px] bg-accent px-7 py-[15px] text-center font-bold text-white shadow-[0_6px_18px_rgba(22,163,74,0.35)] no-underline hover:bg-accent-dark"
-            >
-              Izračunajte svoj povraćaj za 2 minuta
-            </Link>
-            <Link
-              href="/ko-ima-pravo/"
-              className="inline-block rounded-[10px] border-2 border-white/55 bg-transparent px-7 py-[15px] text-center font-bold text-white no-underline hover:bg-white/12"
-            >
-              Da li imam pravo?
-            </Link>
-          </div>
-          <div className="mt-8 flex flex-wrap gap-6 text-[0.92rem] text-[#a9bccf]">
-            <span>
-              <b className="text-white">37,02 din/l</b> aktuelna stopa za prevoznike
-            </span>
-            <span>
-              <b className="text-white">5 godina</b> retroaktivno pravo
-            </span>
-            <span>
-              <b className="text-white">REF-T</b> zahtev preko Poreske uprave
-            </span>
-          </div>
-        </Container>
-      </section>
-
-      <Container className="pt-14">
-        <SectionHead
-          eyebrow="Zašto ovo gubite"
-          title="Firma sa 5 kamiona ostavlja državi i preko 1.500.000 din godišnje"
-          lead={
-            <>
-              Nije reč o subvenciji ni o „rupi u zakonu&rdquo;. To je zakonsko pravo iz Zakona o
-              akcizama. Problem je samo što zahtev traži tačnu dokumentaciju, kvartalno podnošenje
-              i poznavanje procedure.
-            </>
-          }
-          center
-          className="mx-auto mb-10"
-        />
-
-        <Grid cols={3}>
-          <Card>
-            <IconBadge>⛽</IconBadge>
-            <h3>Trošite gorivo svakog dana</h3>
-            <p className="text-muted">
-              Svaki litar dizela nosi akcizu. Ako se koristi za registrovan prevoz, deo se vraća.
-            </p>
-          </Card>
-          <Card>
-            <IconBadge>📄</IconBadge>
-            <h3>Dokumentacijom već raspolažete</h3>
-            <p className="text-muted">
-              Računi, fiskalni računi, CMR, tovarni listovi, licence a mi ih sređujemo u ispravan
-              REF-T.
-            </p>
-          </Card>
-          <Card>
-            <IconBadge>💸</IconBadge>
-            <h3>Novac stiže na račun</h3>
-            <p className="text-muted">
-              Poreska donosi rešenje u roku od 30 dana, isplata na račun u roku od 2 radna dana od
-              rešenja.
-            </p>
-          </Card>
-        </Grid>
-
-        <Card dark className="mt-10">
-          <Grid cols={4} className="text-center">
-            <div>
-              <div className="text-[2.2rem] font-extrabold text-accent-light">37,02 din</div>
-              <p className="text-[#c9d6e4]">po litru dizela</p>
-            </div>
-            <div>
-              <div className="text-[2.2rem] font-extrabold text-accent-light">5 god</div>
-              <p className="text-[#c9d6e4]">unazad možete da tražite</p>
-            </div>
-            <div>
-              <div className="text-[2.2rem] font-extrabold text-accent-light">kvartalno</div>
-              <p className="text-[#c9d6e4]">redovno podnošenje zahteva</p>
-            </div>
-            <div>
-              <div className="text-[2.2rem] font-extrabold text-accent-light">0 din</div>
-              <p className="text-[#c9d6e4]">ako ne dobijete povraćaj</p>
-            </div>
-          </Grid>
-        </Card>
-
-        <SectionHead
-          eyebrow="Za koga je ovo"
-          title="Imate vozni park? Verovatno imate i pravo."
-          center
-          className="mx-auto mt-14 mb-8"
-        />
-        <Grid cols={3}>
-          <Card className="text-center">
-            <IconBadge center>🚛</IconBadge>
-            <h3>Prevoznici robe</h3>
-            <p className="text-[0.95rem] text-muted">Javni prevoz i prevoz za sopstvene potrebe</p>
-          </Card>
-          <Card className="text-center">
-            <IconBadge center>🚌</IconBadge>
-            <h3>Prevoznici putnika</h3>
-            <p className="text-[0.95rem] text-muted">
-              Autobuske i turističke firme, prevoz zaposlenih, kombi-prevoz
-            </p>
-          </Card>
-          <Card className="text-center">
-            <IconBadge center>❄️</IconBadge>
-            <h3>Specijalni prevoz</h3>
-            <p className="text-[0.95rem] text-muted">
-              Hladnjače, rashladni kamioni, kurirske i dostavne službe
-            </p>
-          </Card>
-        </Grid>
-        <p className="mt-5 text-center">
-          <Link
-            href="/ko-ima-pravo/"
-            className="inline-block rounded-[10px] border-2 border-line bg-white px-7 py-[15px] text-center font-bold text-navy no-underline hover:border-accent"
-          >
-            Detaljno: ko ima pravo →
-          </Link>
-        </p>
-
-        <SectionHead
-          eyebrow="Kako izgleda saradnja"
-          title="Vi dostavljate dokumentaciju, mi podnosimo zahtev."
-          center
-          className="mx-auto mt-14 mb-8"
-        />
-        <Grid cols={4} className="text-center">
-          <div>
-            <IconBadge center>1</IconBadge>
-            <h3>Provera prava</h3>
-            <p className="text-[0.95rem] text-muted">Analiziramo delatnost, vozila i namenu goriva</p>
-          </div>
-          <div>
-            <IconBadge center>2</IconBadge>
-            <h3>Prikupljanje dokaza</h3>
-            <p className="text-[0.95rem] text-muted">Računi, licence, otpremnice, evidencija utroška</p>
-          </div>
-          <div>
-            <IconBadge center>3</IconBadge>
-            <h3>Podnošenje REF-T</h3>
-            <p className="text-[0.95rem] text-muted">Elektronski, preko portala Poreske uprave</p>
-          </div>
-          <div>
-            <IconBadge center>4</IconBadge>
-            <h3>Isplata na račun</h3>
-            <p className="text-[0.95rem] text-muted">Pratimo rešenje do uplate na vaš račun</p>
-          </div>
-        </Grid>
-
-        <CtaBand
-          title="Ne znate da li imate pravo? Saznajte besplatno."
-          text="Pošaljite osnovne podatke o firmi i voznom parku. Za 2 minuta vam kažemo procenu povraćaja, bez obaveze."
-          buttonLabel="Izračunaj povraćaj"
-          buttonHref="/kalkulator/"
-          className="mb-14"
-        />
-      </Container>
+      <JsonLd data={jsonLd} />
+      <PageHero eyebrow="Vodič za Srbiju · Transport i akcize" title="Povraćaj akcize na gorivo za prevoznike">
+        Proverite da li vaše preduzeće može da traži refakciju akcize za gorivo utrošeno u drumskom prevozu tereta ili prevozu za sopstvene potrebe. Prvo se proveravaju delatnost, vozila, računi i dokaz o upotrebi; zatim se računa iznos za svaki period kupovine.
+      </PageHero>
+      <div className="c-main mx-auto w-full max-w-[1150px] px-[22px]">
+        <div className="c-cards"><article className="c-card"><h3>Da li imate pravo?</h3><p>Pravo zavisi od vrste prevoza, statusa vozila i upotrebe goriva. Sam račun za dizel i posedovanje vozila nisu dovoljni.</p></article><article className="c-card"><h3>Koliko se vraća?</h3><p>Iznos nije isti za svaki datum kupovine. Stopa akcize i iznos do kojeg se umanjuje akciza određuju razliku za refakciju.</p></article><article className="c-card"><h3>Kako se podnosi?</h3><p>Za transportne svrhe koristi se elektronski zahtev REF-T preko portala ePorezi, najranije 20 dana po isteku kvartala.</p></article></div><section className="c-section"><h2>Ko može da traži povraćaj akcize?</h2><p>U fokusu su lica koja obavljaju drumski prevoz tereta u skladu sa propisima. Prevoz za sopstvene potrebe zahteva zasebnu proveru konkretne delatnosti i uslova, uključujući vozila i prateće dokaze.</p></section><section className="c-section"><h2>Šta je potrebno pre podnošenja?</h2><div className="c-cards"><article className="c-card"><h3>Pravni osnov</h3><p>Proverite delatnost, licencu kada je potrebna i osnov korišćenja vozila: vlasništvo, lizing ili zakup.</p></article><article className="c-card"><h3>Gorivo i plaćanje</h3><p>Razvrstajte račune i fiskalne račune po datumu nabavke; proverite da li su plaćeni i mogu li se povezati sa vozilom.</p></article><article className="c-card"><h3>Utrošak u prevozu</h3><p>Povežite evidenciju potrošnje i kilometraže sa prevoznicama, tovarnim listovima ili drugim dokazima prema konkretnom slučaju.</p></article></div></section><section className="c-section"><h2>Praktičan redosled</h2><ol className="c-steps"><li>Utvrditi vrstu prevoza i vozila na koje se zahtev odnosi.</li><li>Uskladiti račune, plaćanja i evidenciju potrošnje za kvartal.</li><li>Obračunati refakciju po datumima kupovine i važećim iznosima.</li><li>Podneti REF-T preko ePoreza kada nastupi najraniji dan za predaju.</li></ol><p>Detalji su na stranicama <Link href="/postupak/">postupak</Link>, <Link href="/dokumentacija/">dokumentacija</Link> i <Link href="/iznosi/">iznosi</Link>.</p></section><section className="c-section"><h2>Povraćaj i refakcija akcize: razlika u nazivu</h2><p>U pretrazi se često koristi izraz „povraćaj akcize“, dok propisi za ovu vrstu zahteva koriste naziv „refakcija plaćene akcize“. Naša <Link href="/refakcija-akcize/">stranica o refakciji akcize</Link> se bavi isključivo ostvarivanjem prava na refakciju-povraćaj plaćene akcize na naftne derivate utrošene prilikom usluga prevoza robe u drumskom saobraćaju i prevoza za sopstvene potrebe.</p></section><section className="c-section"><h2>Koliki povraćaj akcize možete okvirno očekivati?</h2><p>Za transportnu namenu iznos po litru nije trajno isti. Polazna tačka su litri goriva za koje postoje odgovarajući računi, dokaz plaćanja i dokaz utroška u kvalifikovanom prevozu. Za svaku kupovinu proverava se propisani iznos akcize na datum nabavke i iznos do kojeg se akciza umanjuje za tu namenu. Razlika čini osnovu radnog obračuna, a konačan iznos zavisi od provere celog zahteva.</p><div className="c-formula">Kvalifikovani litri × razlika akcize za datum računa = radna procena refakcije</div><p>Na primer, za 1.000 litara iz jednog perioda sa proverenom razlikom od 18 dinara po litru, radna procena iznosi 18.000 dinara. Broj je samo matematička ilustracija, nije aktuelna stopa. Ako se iznos akcize promeni tokom kvartala, računi se dele po datumima i sabiraju tek posle zasebnog obračuna. <Link href="/iznosi/">Pogledajte metod obračuna</Link> ili unesite proverenu stopu u <Link href="/kalkulator/">kalkulator</Link>.</p></section><section className="c-section"><h2>Koje situacije prvo proveravamo?</h2><div className="c-table"><table><thead><tr><th>Situacija</th><th>Prvo pitanje</th><th>Dokaz za početnu proveru</th></tr></thead><tbody><tr><td>Javni prevoz tereta</td><td>Da li firma obavlja propisanu delatnost i ima potrebnu licencu?</td><td>Podaci o firmi i vozilu, licenca kada je obavezna.</td></tr><tr><td>Prevoz za sopstvene potrebe</td><td>Da li podnosilac i konkretan prevoz ispunjavaju uslove?</td><td>Osnov korišćenja vozila i dokazi o nameni i utrošku.</td></tr></tbody></table></div><p>Tabela služi za razvrstavanje, a ne za automatsko odobrenje. Posebni uslovi i izuzeci detaljnije su objašnjeni na strani <Link href="/ko-ima-pravo/">Ko ima pravo</Link>.</p></section><section className="c-section"><h2>Šta pošaljete za prvu proveru, a šta dobijate zauzvrat?</h2><ol className="c-steps"><li>Navedite naziv firme, vrstu prevoza i broj vozila na koja se upit odnosi.</li><li>Recite za koje kvartale imate račune i približno koliko goriva nabavljate u Srbiji.</li><li>U prvom razgovoru razjasnite koje licence, saobraćajne dozvole, račune i dokaze o utrošku treba pogledati.</li><li>Posle pregleda dokumentacije može se napraviti radni obračun i odlučiti da li ima osnova za REF-T.</li></ol><p>Ne šaljite lične dokumente i osetljive podatke kroz prvi Viber upit. Kontakt počinje kratkim opisom slučaja; dalji tok razmene dogovara se posebno. Pogledajte <Link href="/dokumentacija/">kompletnu kontrolnu listu</Link>.</p></section><section className="c-section"><h2>Česta pitanja pre nego što pozovete</h2><details><summary>Da li je račun za gorivo dovoljan?</summary><p>Nije. Treba proveriti pravni osnov prevoza, vozilo, plaćanje i dokaz da je gorivo upotrebljeno u kvalifikovanoj transportnoj nameni.</p></details><details><summary>Da li je 37,02 dinara iznos povraćaja za svaki litar?</summary><p>Ne. U propisu taj broj može označavati iznos do kojeg se akciza umanjuje; refakcija je razlika koja zavisi od tadašnje akcize i datuma kupovine.</p></details><details><summary>Kada je najranije moguće podneti zahtev?</summary><p>REF-T se za transportnu namenu podnosi elektronski najranije 20 dana po isteku kvartala u kojem je gorivo nabavljeno.</p></details></section><aside className="c-source"><strong>Provereni izvori:</strong> <a href="https://www.purs.gov.rs/lat/katalog-usluga.html?position=2">Katalog Poreske uprave — REF-T</a> · <a href="https://www.purs.gov.rs/odnosi-s-javnoscu/novosti/4608366/obavestenje-o-zameni-obrazaca-ref-g-i-ref-t.html">Novi obrasci REF-T i REF-G</a>. Datum provere: 2. decembar 2026. Pre predaje proverite važeći obrazac i iznos za datum nabavke.</aside><PhoneCta title={"Proverite da li ispunjavate uslove"} text={"Za početak su dovoljni vrsta prevoza, broj vozila i period za koji imate račune. Razgovor služi da utvrdimo koje dokaze treba proveriti."} />
+      </div>
     </>
   );
 }

@@ -3,15 +3,17 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SITE } from "@/lib/site";
+import { Consent } from "@/components/Consent";
+import { ContactDock } from "@/components/content";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Povraćaj akcize na gorivo | Vratite novac koji ste platili državi",
+    default: "Povraćaj akcize na gorivo | Uslovi, iznos i REF-T za prevoznike",
     template: `%s | ${SITE.name}`,
   },
   description:
-    "Prevoznici, autobuske i građevinske firme sa sopstvenim voznim parkom mogu da povrate akcizu na dizel — do 5 godina unazad. Proverite pravo za 2 minuta.",
+    "Povraćaj akcize na gorivo za prevoznike u Srbiji: proverite pravo, obračun po datumu kupovine, dokumentaciju i podnošenje REF-T zahteva.",
   manifest: "/site.webmanifest?v=2",
   icons: {
     icon: [
@@ -26,9 +28,9 @@ export const metadata: Metadata = {
     locale: "sr_RS",
     url: SITE.url,
     siteName: SITE.name,
-    title: "Povraćaj akcize na gorivo | Vratite novac koji ste platili državi",
+    title: "Povraćaj akcize na gorivo | Uslovi, iznos i REF-T za prevoznike",
     description:
-      "Povratite deo akcize na dizel, uz stručnu proveru prava i vođenje celog REF-T postupka.",
+      "Povraćaj akcize na gorivo za prevoznike u Srbiji: proverite pravo, obračun po datumu kupovine, dokumentaciju i podnošenje REF-T zahteva.",
     images: [
       {
         url: "/og-image.png?v=2",
@@ -58,7 +60,7 @@ const localBusinessJsonLd = {
     addressCountry: "RS",
   },
   description:
-    "Refakcija (povraćaj) akcize na dizel gorivo za prevoznike, autobuske i građevinske firme sa sopstvenim voznim parkom.",
+    "Provera prava i priprema zahteva za refakciju (povraćaj) akcize na gorivo utrošeno u drumskom prevozu tereta i prevozu za sopstvene potrebe.",
 };
 
 export default function RootLayout({
@@ -68,7 +70,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="sr" className="h-full antialiased">
-      <body className="flex min-h-full flex-col font-sans">
+      <body className="flex min-h-full flex-col pb-[calc(76px+env(safe-area-inset-bottom,0px))] font-sans">
+        <a href="#sadrzaj" className="c-skip">
+          Preskoči na sadržaj
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -76,8 +81,10 @@ export default function RootLayout({
           }}
         />
         <Header />
-        <main className="flex-1">{children}</main>
+        <main id="sadrzaj" className="flex-1">{children}</main>
         <Footer />
+        <ContactDock />
+        <Consent />
       </body>
     </html>
   );

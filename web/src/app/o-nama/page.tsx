@@ -1,102 +1,25 @@
 import type { Metadata } from "next";
-import { Container, Card, Grid, SectionHead, CtaBand } from "@/components/ui";
-import { SITE } from "@/lib/site";
+import { PageHero, PhoneCta, JsonLd } from "@/components/content";
 
 export const metadata: Metadata = {
-  title: "O nama – povraćaj akcize",
-  description:
-    "33 godine iskustva u poreskoj materiji, 22 u Poreskoj upravi Srbije. Postupak povraćaja akcize vodi neko ko poznaje proceduru iznutra.",
+  title: { absolute: "O usluzi | Povraćaj Akcize" },
+  description: "Saznajte šta obuhvata provera prava i priprema zahteva za refakciju akcize i kako izgleda saradnja sa prevoznikom.",
   alternates: { canonical: "/o-nama/" },
+  openGraph: { title: "O usluzi | Povraćaj Akcize", description: "Saznajte šta obuhvata provera prava i priprema zahteva za refakciju akcize i kako izgleda saradnja sa prevoznikom.", url: "/o-nama/" },
 };
+
+const jsonLd = {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://povracajakcize.rs/#org", "name": "Povraćaj Akcize", "url": "https://povracajakcize.rs/", "contactPoint": {"@type": "ContactPoint", "telephone": "+381658253253", "contactType": "customer support"}}, {"@type": "WebPage", "@id": "https://povracajakcize.rs/o-nama/#webpage", "url": "https://povracajakcize.rs/o-nama/", "name": "O usluzi | Povraćaj Akcize", "description": "Saznajte šta obuhvata provera prava i priprema zahteva za refakciju akcize i kako izgleda saradnja sa prevoznikom.", "inLanguage": "sr-RS", "isPartOf": {"@id": "https://povracajakcize.rs/#website"}}, {"@type": "WebSite", "@id": "https://povracajakcize.rs/#website", "url": "https://povracajakcize.rs/", "name": "Povraćaj Akcize", "publisher": {"@id": "https://povracajakcize.rs/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Početna", "item": "https://povracajakcize.rs/"}, {"@type": "ListItem", "position": 2, "name": "Kako pomažemo pri refakciji akcize", "item": "https://povracajakcize.rs/o-nama/"}]}]};
 
 export default function ONamaPage() {
   return (
-    <Container className="py-14">
-      <SectionHead
-        eyebrow="O nama"
-        as="h1"
-        title="33 godine u poreskoj materiji od toga 22 u Poreskoj upravi Srbije"
-        lead="Mi se refakcijom ne bavimo kao usputni posao. Praksu vodi stručnjak sa tri decenije iskustva upravo u poreskoj oblasti."
-      />
-
-      <div className="grid grid-cols-1 items-start gap-6 stack:grid-cols-2">
-        <Card className="border-l-4 border-accent">
-          <h3>Ko vodi praksu</h3>
-          <p className="mt-3 text-muted">
-            Osoba koja vodi ovu praksu ima <b>33 godine iskustva u poreskoj materiji</b>, od čega{" "}
-            <b>22 godine u Poreskoj upravi Srbije</b>. Poslednjih <b>10 godina</b> vodi privatnu
-            poresko-savetodavnu praksu.
-          </p>
-          <p className="mt-3 text-muted">
-            To znači da postupak povraćaja akcize gledamo iz ugla onoga ko je godinama bio sa druge
-            strane šaltera — znamo tačno šta Poreska uprava traži, gde zahtevi „padaju&rdquo; i kako
-            da se odobre iz prvog puta.
-          </p>
-          <p className="mt-4">
-            <a
-              href={SITE.asteriUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block rounded-[10px] border-2 border-line bg-white px-7 py-[15px] text-center font-bold text-navy no-underline hover:border-accent"
-            >
-              Pročitajte sve o nama →
-            </a>
-          </p>
-        </Card>
-
-        <div>
-          <Card dark className="mb-5">
-            <Grid cols={2} className="gap-4 text-center">
-              <div>
-                <div className="text-[2.2rem] font-extrabold text-accent-light">33</div>
-                <p className="text-[0.9rem] text-[#c9d6e4]">godine u poreskoj materiji</p>
-              </div>
-              <div>
-                <div className="text-[2.2rem] font-extrabold text-accent-light">22</div>
-                <p className="text-[0.9rem] text-[#c9d6e4]">godine u Poreskoj upravi</p>
-              </div>
-              <div>
-                <div className="text-[2.2rem] font-extrabold text-accent-light">10</div>
-                <p className="text-[0.9rem] text-[#c9d6e4]">godina privatne prakse</p>
-              </div>
-              <div>
-                <div className="text-[2.2rem] font-extrabold text-accent-light">🇷🇸</div>
-                <p className="text-[0.9rem] text-[#c9d6e4]">cela teritorija Srbije</p>
-              </div>
-            </Grid>
-          </Card>
-          <Card>
-            <div className="mb-3.5 grid h-12 w-12 place-items-center rounded-[11px] bg-accent/12 text-[1.4rem] text-accent-dark">
-              🗺️
-            </div>
-            <h3>Radimo na teritoriji cele Srbije</h3>
-            <p className="mt-2 text-muted">
-              Postupak se vodi elektronski preko portala Poreske uprave, pa saradnja ne zavisi od
-              vaše lokacije — klijente vodimo u celoj Srbiji.
-            </p>
-          </Card>
-          <Card className="mt-5">
-            <h3>Direktan kontakt</h3>
-            <p className="mt-2.5 leading-[2.1] text-muted">
-              📞{" "}
-              <a href={SITE.phoneHref}>
-                <b>{SITE.phone}</b>
-              </a>
-              <br />
-              ✉️ <a href={SITE.emailHref}>{SITE.email}</a>
-              <br />
-              📍 {SITE.location}
-            </p>
-          </Card>
-        </div>
+    <>
+      <JsonLd data={jsonLd} />
+      <PageHero eyebrow="Vodič za Srbiju · Transport i akcize" title="Kako pomažemo pri refakciji akcize" crumb="Kako pomažemo pri refakciji akcize">
+        Priprema zahteva počinje proverom pravnog osnova i evidencije, a završava se uredno popunjenim zahtevom i praćenjem odgovora nadležnog organa.
+      </PageHero>
+      <div className="c-main mx-auto w-full max-w-[1150px] px-[22px]">
+        <section className="c-section"><h2>Šta obuhvata usluga?</h2><p>Usluga obuhvata analizu osnovne dokumentacije, status vozila, vrstu prevoza, analizu knjigovodstvene dokumentacije i procenu da li su uslovi za refakciju akcize ispunjeni. Naknadu i obim angažovanja potrebno je ugovoriti pre rada.</p></section><section className="c-section"><h2>Važna granica procene</h2><p>Preliminarna procena ne garantuje da će Poreska uprava odobriti zahtev u celosti, delimično ili ga odbiti, ali naša procena ispunjenosti uslova za refakciju akcize garantuje da mi nećemo odustati od naše preliminarne procene. U prilog tome govori i činjenica da našu naknadu plaćate tek po dobijanju odgovarajućeg rešenja Poreske uprave o povraćaju. Nemate nikakav trošak pre nego što ostvarite povraćaj akcize.</p></section><aside className="c-source"><strong>Provereni izvori:</strong> <a href="https://www.purs.gov.rs/lat/katalog-usluga.html?position=2">Katalog Poreske uprave — REF-T</a> · <a href="https://www.purs.gov.rs/odnosi-s-javnoscu/novosti/4608366/obavestenje-o-zameni-obrazaca-ref-g-i-ref-t.html">Novi obrasci REF-T i REF-G</a>. Datum provere: 2. decembar 2026. Pre predaje proverite važeći obrazac i iznos za datum nabavke.</aside><PhoneCta title={"Proverite da li ispunjavate uslove"} text={"Za početak su dovoljni vrsta prevoza, broj vozila i period za koji imate račune. Razgovor služi da utvrdimo koje dokaze treba proveriti."} />
       </div>
-
-      <CtaBand
-        title="Vaš postupak vodi neko ko poznaje Poresku upravu iznutra"
-        text="Pošaljite podatke o firmi i proverićemo pravo i pokrenuti povraćaj."
-        buttonLabel="Proveri moje pravo"
-        buttonHref="/kontakt/"
-      />
-    </Container>
+    </>
   );
 }

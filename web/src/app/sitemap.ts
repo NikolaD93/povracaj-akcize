@@ -4,14 +4,18 @@ import { getAllPosts } from "@/lib/blog/posts";
 
 const STATIC_ROUTES = [
   "",
-  "povracaj-akcize",
+  "refakcija-akcize",
   "ko-ima-pravo",
+  "prevoznici",
   "postupak",
   "dokumentacija",
+  "iznosi",
   "kalkulator",
+  "cesta-pitanja",
   "o-nama",
   "blog",
   "kontakt",
+  "politika-privatnosti",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { NAV_LINKS } from "@/lib/site";
+import { NAV_LINKS, SITE } from "@/lib/site";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -40,7 +40,8 @@ export function Header() {
           } ml-auto flex-nowrap items-center gap-0.5 nav:flex nav:static nav:border-none nav:p-0`}
         >
           {NAV_LINKS.map((link) => {
-            const active = pathname === link.href;
+            const norm = (p: string) => (p.length > 1 ? p.replace(/\/$/, "") : p);
+            const active = norm(pathname) === norm(link.href);
             return (
               <Link
                 key={link.href}
@@ -59,12 +60,13 @@ export function Header() {
         </nav>
 
         <span className="hidden flex-shrink-0 nav:inline">
-          <Link
-            href="/kalkulator/"
-            className="whitespace-nowrap rounded-[9px] bg-navy px-4 py-2.5 text-[0.9rem] font-bold text-white no-underline"
+          <a
+            href={SITE.phoneHref}
+            data-contact-channel="phone"
+            className="whitespace-nowrap rounded-[9px] bg-accent/10 px-4 py-2.5 text-[0.9rem] font-bold text-accent-dark no-underline hover:bg-accent/20"
           >
-            Izračunaj povraćaj →
-          </Link>
+            Pozovite: {SITE.phone}
+          </a>
         </span>
       </div>
     </header>

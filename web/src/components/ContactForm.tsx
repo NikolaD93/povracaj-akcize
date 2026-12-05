@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { initialContactState, submitContact } from "@/lib/actions";
 
@@ -15,7 +16,7 @@ export function ContactForm() {
       <div className="rounded-[14px] border border-line bg-white p-[26px] shadow-card">
         <h3>Hvala! Upit je poslat.</h3>
         <p className="mt-2.5 text-muted">
-          Javićemo vam se u roku od 24h sa procenom prava na povraćaj akcize.
+          Javićemo vam se sa odgovorom i dogovorom o sledećem koraku.
         </p>
       </div>
     );
@@ -42,11 +43,9 @@ export function ContactForm() {
         </div>
         <div>
           <label className={labelClass}>Delatnost</label>
-          <select name="activity" className={inputClass} defaultValue="Prevoz robe">
-            <option>Prevoz robe</option>
-            <option>Prevoz putnika</option>
-            <option>Građevina sa prevozom</option>
-            <option>Distribucija</option>
+          <select name="activity" className={inputClass} defaultValue="Javni prevoz tereta">
+            <option>Javni prevoz tereta</option>
+            <option>Prevoz za sopstvene potrebe</option>
             <option>Drugo</option>
           </select>
         </div>
@@ -55,11 +54,11 @@ export function ContactForm() {
           <input type="number" name="vehicles" placeholder="npr. 5" className={inputClass} />
         </div>
         <div className="stack:col-span-2">
-          <label className={labelClass}>Poruka (opciono)</label>
+          <label className={labelClass}>Vrsta prevoza, broj vozila i period računa</label>
           <textarea
             name="message"
             rows={3}
-            placeholder="Ukratko o voznom parku i potrošnji goriva"
+            placeholder="Na primer: 4 kamiona, računi za Q1–Q3 2026"
             className={inputClass}
           />
         </div>
@@ -82,10 +81,14 @@ export function ContactForm() {
         disabled={pending}
         className="mt-[18px] w-full rounded-[10px] bg-accent px-7 py-[15px] text-center font-bold text-white shadow-[0_6px_18px_rgba(22,163,74,0.35)] transition hover:bg-accent-dark disabled:opacity-60"
       >
-        {pending ? "Šaljemo..." : "Pošalji upit — javimo se u roku od 24h"}
+        {pending ? "Šaljemo..." : "Pošalji upit"}
       </button>
       <p className="mt-3.5 text-[0.82rem] text-muted">
-        Podaci se koriste isključivo za procenu prava na povraćaj. Bez obaveze.
+        Podatke koristimo za odgovor na upit.{" "}
+        <Link href="/politika-privatnosti/" className="text-accent-dark underline">
+          Pročitajte politiku privatnosti
+        </Link>
+        . Ne šaljite dokumenta sa ličnim podacima kroz prvi upit.
       </p>
     </form>
   );

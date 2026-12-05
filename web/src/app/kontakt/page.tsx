@@ -1,51 +1,76 @@
 import type { Metadata } from "next";
-import { Container, Card, SectionHead } from "@/components/ui";
+import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
+import { PageHero, JsonLd } from "@/components/content";
 import { SITE } from "@/lib/site";
 
+const TITLE = "Kontakt | Provera prava na povraćaj akcize";
+const DESCRIPTION =
+  "Kontakt za proveru mogućnosti refakcije akcize za drumski prevoz tereta. Pošaljite osnovne podatke o delatnosti, vozilima i gorivu.";
+
 export const metadata: Metadata = {
-  title: "Kontakt – proverite pravo na povraćaj",
-  description:
-    "Ostavite osnovne podatke o firmi i voznom parku. Javljamo se u roku od 24h sa procenom prava na povraćaj akcize — bez obaveze.",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   alternates: { canonical: "/kontakt/" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "/kontakt/" },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://povracajakcize.rs/#org",
+      name: "Povraćaj Akcize",
+      url: "https://povracajakcize.rs/",
+      contactPoint: { "@type": "ContactPoint", telephone: "+381658253253", contactType: "customer support" },
+    },
+    {
+      "@type": "ContactPage",
+      "@id": "https://povracajakcize.rs/kontakt/#webpage",
+      url: "https://povracajakcize.rs/kontakt/",
+      name: TITLE,
+      description: DESCRIPTION,
+      inLanguage: "sr-RS",
+    },
+  ],
 };
 
 export default function KontaktPage() {
   return (
-    <Container className="py-14">
-      <SectionHead
-        eyebrow="Kontakt"
-        as="h1"
-        title="Proverite svoje pravo — bez obaveze"
-        lead="Ostavite osnovne podatke o firmi i voznom parku. Javimo vam da li imate pravo i okvirnu procenu povraćaja."
-      />
-
-      <div className="grid grid-cols-1 items-start gap-6 stack:grid-cols-2">
-        <ContactForm />
-
-        <div>
-          <Card className="mb-5">
-            <h3>Direktan kontakt</h3>
-            <p className="mt-2.5 leading-[2.1] text-muted">
-              📞{" "}
-              <a href={SITE.phoneHref}>
-                <b>{SITE.phone}</b>
+    <>
+      <JsonLd data={jsonLd} />
+      <PageHero
+        eyebrow="Vodič za Srbiju · Transport i akcize"
+        title="Pošaljite upit za proveru prava"
+        crumb="Pošaljite upit za proveru prava"
+      >
+        U prvom upitu navedite koju vrstu prevoza obavljate, koliko vozila koristite i za koji period
+        imate račune. Dokumenta sa ličnim podacima šaljite tek kada dogovorite bezbedan način dostave.
+      </PageHero>
+      <div className="c-main mx-auto w-full max-w-[1150px] px-[22px]">
+        <div className="grid grid-cols-1 items-start gap-8 stack:grid-cols-[1.3fr_1fr]">
+          <ContactForm />
+          <section>
+            <h2 className="mb-4 text-[clamp(1.5rem,3vw,2.1rem)]">Kontakt</h2>
+            <p className="leading-[1.9]">
+              Telefon:{" "}
+              <a href={SITE.phoneHref} data-contact-channel="phone">
+                {SITE.phone}
               </a>
               <br />
-              ✉️ <a href={SITE.emailHref}>{SITE.email}</a>
+              E-pošta: <a href={SITE.emailHref}>{SITE.email}</a> /{" "}
+              <a href="mailto:agencijaasteri@gmail.com">agencijaasteri@gmail.com</a>
               <br />
-              📍 {SITE.location}
+              Nebojša Stojmenović PR Agencija za poresko savetovanje „Asteri consulting“, Niš, Cara
+              Dušana 54, lokal 111.
             </p>
-          </Card>
-          <Card dark>
-            <h3 className="text-white">Zašto mi?</h3>
-            <p className="mt-2.5 text-[#c9d6e4]">
-              Ne prodajemo priču o firmi — rešavamo konkretan problem: novac koji vam država duguje.
-              Vodimo ceo postupak, od provere prava do isplate na račun.
+            <p className="mt-4">
+              Više o tome šta pripremiti pre razgovora: <Link href="/dokumentacija/">dokumentacija</Link>.
             </p>
-          </Card>
+          </section>
         </div>
       </div>
-    </Container>
+    </>
   );
 }
