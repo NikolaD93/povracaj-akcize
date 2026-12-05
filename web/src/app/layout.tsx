@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE.name}`,
   },
   description:
-    "Povraćaj akcize na gorivo za prevoznike u Srbiji: proverite pravo, obračun po datumu kupovine, dokumentaciju i podnošenje REF-T zahteva.",
+    "Proverite da li vaše preduzeće može da traži refakciju akcize za gorivo utrošeno u drumskom prevozu tereta ili prevozu za sopstvene potrebe.",
   manifest: "/site.webmanifest?v=2",
   icons: {
     icon: [
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title: "Povraćaj akcize na gorivo | Uslovi, iznos i REF-T za prevoznike",
     description:
-      "Povraćaj akcize na gorivo za prevoznike u Srbiji: proverite pravo, obračun po datumu kupovine, dokumentaciju i podnošenje REF-T zahteva.",
+      "Proverite da li vaše preduzeće može da traži refakciju akcize za gorivo utrošeno u drumskom prevozu tereta ili prevozu za sopstvene potrebe.",
     images: [
       {
         url: "/og-image.png?v=2",

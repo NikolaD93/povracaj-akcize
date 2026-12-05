@@ -4,12 +4,12 @@ import { PageHero, PhoneCta, JsonLd } from "@/components/content";
 
 export const metadata: Metadata = {
   title: { absolute: "Povraćaj akcize na gorivo | Uslovi, iznos i REF-T za prevoznike" },
-  description: "Povraćaj akcize na gorivo za prevoznike u Srbiji: proverite pravo, obračun po datumu kupovine, dokumentaciju i podnošenje REF-T zahteva.",
+  description: "Proverite da li vaše preduzeće može da traži refakciju akcize za gorivo utrošeno u drumskom prevozu tereta ili prevozu za sopstvene potrebe.",
   alternates: { canonical: "/" },
-  openGraph: { title: "Povraćaj akcize na gorivo | Uslovi, iznos i REF-T za prevoznike", description: "Povraćaj akcize na gorivo za prevoznike u Srbiji: proverite pravo, obračun po datumu kupovine, dokumentaciju i podnošenje REF-T zahteva.", url: "/" },
+  openGraph: { title: "Povraćaj akcize na gorivo | Uslovi, iznos i REF-T za prevoznike", description: "Proverite da li vaše preduzeće može da traži refakciju akcize za gorivo utrošeno u drumskom prevozu tereta ili prevozu za sopstvene potrebe.", url: "/" },
 };
 
-const jsonLd = {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://povracajakcize.rs/#org", "name": "Povraćaj Akcize", "url": "https://povracajakcize.rs/", "contactPoint": {"@type": "ContactPoint", "telephone": "+381658253253", "contactType": "customer support"}}, {"@type": "WebPage", "@id": "https://povracajakcize.rs/#webpage", "url": "https://povracajakcize.rs/", "name": "Povraćaj akcize na gorivo | Uslovi, iznos i REF-T za prevoznike", "description": "Povraćaj akcize na gorivo za prevoznike u Srbiji: proverite pravo, obračun po datumu kupovine, dokumentaciju i podnošenje REF-T zahteva.", "inLanguage": "sr-RS", "isPartOf": {"@id": "https://povracajakcize.rs/#website"}}, {"@type": "WebSite", "@id": "https://povracajakcize.rs/#website", "url": "https://povracajakcize.rs/", "name": "Povraćaj Akcize", "publisher": {"@id": "https://povracajakcize.rs/#org"}}]};
+const jsonLd = {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://povracajakcize.rs/#org", "name": "Povraćaj Akcize", "url": "https://povracajakcize.rs/", "contactPoint": {"@type": "ContactPoint", "telephone": "+381658253253", "contactType": "customer support"}}, {"@type": "WebPage", "@id": "https://povracajakcize.rs/#webpage", "url": "https://povracajakcize.rs/", "name": "Povraćaj akcize na gorivo | Uslovi, iznos i REF-T za prevoznike", "description": "Proverite da li vaše preduzeće može da traži refakciju akcize za gorivo utrošeno u drumskom prevozu tereta ili prevozu za sopstvene potrebe.", "inLanguage": "sr-RS", "isPartOf": {"@id": "https://povracajakcize.rs/#website"}}, {"@type": "WebSite", "@id": "https://povracajakcize.rs/#website", "url": "https://povracajakcize.rs/", "name": "Povraćaj Akcize", "publisher": {"@id": "https://povracajakcize.rs/#org"}}]};
 
 export default function HomePage() {
   return (
